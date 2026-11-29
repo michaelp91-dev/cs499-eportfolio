@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enhancement One: Software Design and Engineering — Michael Puckett</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2430;
+      --muted: #4a5564;
+      --line: #d5dbe3;
+      --bar: #0f2744;
+      --paper: #f6f7f9;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    header {
+      background: var(--bar);
+      color: #fff;
+      padding: 28px 8vw 24px;
+    }
+    header p { margin: 0; }
+    .name { font-size: 2rem; letter-spacing: 0.01em; }
+    .course { margin-top: 6px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.95rem; }
+    .url {
+      margin-top: 18px;
+      display: inline-block;
+      padding: 8px 12px;
+      background: #fff;
+      color: var(--bar);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    main { max-width: 880px; margin: 0 auto; padding: 28px 8vw 48px; }
+    h1 { font-size: 1.35rem; margin: 0 0 10px; }
+    .lead { font-size: 1.05rem; line-height: 1.5; margin: 0 0 22px; }
+    .cards { display: grid; gap: 14px; }
+    article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+    }
+    h2 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 1rem; margin: 0 0 6px; }
+    article p { margin: 0; line-height: 1.45; }
+    a { color: #0b3a75; }
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 28px;
+      padding-top: 14px;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .links { margin: 0; padding-left: 20px; line-height: 1.7; }
+    h1 + .lead { margin-bottom: 18px; }
+    section { margin-top: 26px; }
+    section p { line-height: 1.6; margin: 0 0 12px; }
+    .back { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="name">Michael Puckett</p>
+    <p class="course">Computer Science ePortfolio · CS-499 Computer Science Capstone</p>
+    <p class="url">https://michaelp91-dev.github.io/cs499-eportfolio/</p>
+  </header>
+  <main>
+    <p class="back"><a href="index.html">&larr; Portfolio home</a></p>
+    <h1>Enhancement One: Software Design and Engineering</h1>
+    <p class="lead">The SNHU Investments client program from my CS-410 class, written in C++. A staff member signs in, sees the clients, and changes each client's service.</p>
+    <div class="cards">
+      <article>
+        <h2>What changed</h2>
+        <p>The five fixed client variables became one list of clients. The sign-in now keeps only a salted SHA-256 hash of the password, never the password itself, and three failed tries lock sign-in for five minutes. Staff can now add, remove, and search clients, and every answer is checked before the list changes. My professor suggested in his feedback that the client list alone should be more substantial. The hashed sign-in, the lockout, and the add, remove, and search features are my answer to that.</p>
+      </article>
+      <article>
+        <h2>See the code before and after</h2>
+        <ul class="links">
+          <li><a href="enhancement-one/original/Project2.cpp">Original Project2.cpp</a> (before any changes; the hard-coded password is removed from this copy)</li>
+          <li><a href="enhancement-one/enhanced/Project2.cpp">Milestone Two Project2.cpp</a> (client list, password moved out of the source)</li>
+          <li><a href="enhancement-one/final/Project2.cpp">Final Project2.cpp</a> (hashed sign-in, lockout, add, remove, and search)</li>
+          <li><a href="enhancement-one/test-run.txt">Test run</a> (scripted session with a test password)</li>
+          <li><a href="enhancement-one/Enhancement1-Narrative.pdf">Narrative (PDF)</a> · <a href="enhancement-one/Enhancement1-Narrative.docx">Narrative (Word)</a></li>
+        </ul>
+      </article>
+    </div>
+    <section>
+      <h1>Narrative</h1>
+      <p>The artifact is the SNHU Investments client program from my CS-410 class. In that class I recovered it from a binary and wrote it in C++ as Project2.cpp. A staff member signs in, sees the clients, and changes a client&#x27;s service. Brokerage is 1. Retirement is 2. The original file is in the original folder. The Milestone Two version is in the enhanced folder. This final version is in the final folder.</p>
+      <p>In Milestone Two I moved the five clients into one list of Client values and moved the password out of the source. My professor suggested in his feedback on Milestone One that if the client list was the whole scope, I should do something more substantial. I agree. The list was the start. This version builds on it in two ways.</p>
+      <p>The first is the sign-in. The Milestone Two version read the password from INVESTMENTS_PASSWORD and compared the plain text. Now the program keeps only a salted SHA-256 hash. The salt and the hash come from the environment, not from the source. The program adds the salt to what was typed, hashes it, and compares the two hashes. The comparison checks every character, so the time it takes does not show where a guess went wrong. The password is never printed, and it does not show on the screen while it is typed. Three failed tries lock sign-in for five minutes. The lock is saved to a file, so closing the program and opening it again does not reset it. A blank username counts as a failed try.</p>
+      <p>The second is the client list. Staff can now add, remove, and search clients. A new name must start with a letter, be 40 characters or less, and use only letters, spaces, hyphens, apostrophes, and periods. A name already on the list is rejected, and capitals do not matter. Remove asks for a yes before it deletes. Search lists every client whose name contains the text. Every menu answer is read as a whole line. Text, a blank line, or a number outside the range gets a message, and the menu comes back. The SHA-256 code is a small function in the same file, so the program builds with plain clang++ and no extra library. It compiles with -Wall and -Wextra and no warnings.</p>
+      <p>I ran a scripted test session and saved it as test-run.txt. It uses a test password, not a real one. It covers a correct sign-in, then add, search, change, and remove. It covers bad menu input and bad names. It covers a blank username, three wrong passwords and the lockout, a correct password refused while locked, and a sign-in after the lock runs out. The test password never shows up in the program&#x27;s output.</p>
+      <p>Course outcome 3 is to design a solution and manage the tradeoffs in that design. The list is what makes add, remove, and search simple. Each action is its own function, and they share the same client number and service checks. Course outcome 5 is the security mindset. The source holds no password and no hash. The program keeps only the hash, slows guessing with the lockout, and checks every input before it changes the list. One round of SHA-256 is fast to compute, so a slow hash such as bcrypt would be the next step for real accounts. The client list still lives only in memory.</p>
+      <p>The hard part was the lockout. A counter inside the program resets when the program closes, so a person could reopen it and keep guessing. Saving the lock time to a file fixed that. The other slow part was input. The old code mixed whole-line reads and number reads, and a leftover newline could skip a prompt. Reading every answer as a whole line fixed that and made the checks simpler. I left the original and the Milestone Two files alone and put this version in its own folder.</p>
+    </section>
+    <footer>
+      <p>Michael Puckett · https://michaelp91-dev.github.io/cs499-eportfolio/</p>
+    </footer>
+  </main>
+</body>
+</html>
