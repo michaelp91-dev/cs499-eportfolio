@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enhancement Two: Algorithms and Data Structures — Michael Puckett</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2430;
+      --muted: #4a5564;
+      --line: #d5dbe3;
+      --bar: #0f2744;
+      --paper: #f6f7f9;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    header {
+      background: var(--bar);
+      color: #fff;
+      padding: 28px 8vw 24px;
+    }
+    header p { margin: 0; }
+    .name { font-size: 2rem; letter-spacing: 0.01em; }
+    .course { margin-top: 6px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.95rem; }
+    .url {
+      margin-top: 18px;
+      display: inline-block;
+      padding: 8px 12px;
+      background: #fff;
+      color: var(--bar);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    main { max-width: 880px; margin: 0 auto; padding: 28px 8vw 48px; }
+    h1 { font-size: 1.35rem; margin: 0 0 10px; }
+    .lead { font-size: 1.05rem; line-height: 1.5; margin: 0 0 22px; }
+    .cards { display: grid; gap: 14px; }
+    article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+    }
+    h2 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 1rem; margin: 0 0 6px; }
+    article p { margin: 0; line-height: 1.45; }
+    a { color: #0b3a75; }
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 28px;
+      padding-top: 14px;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+      .links { margin: 0; padding-left: 20px; line-height: 1.7; }
+    h1 + .lead { margin-bottom: 18px; }
+    section { margin-top: 26px; }
+    section p { line-height: 1.6; margin: 0 0 12px; }
+    .back, .nav { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.95rem; }
+    .nav { margin: 0 0 16px; }
+    figure { margin: 18px 0; }
+    figure img { max-width: 100%; height: auto; border: 1px solid var(--line); }
+    figcaption { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
+  </style>
+
+</head>
+<body>
+  <header>
+    <p class="name">Michael Puckett</p>
+    <p class="course">Computer Science ePortfolio · CS-499 Computer Science Capstone</p>
+    <p class="url">https://michaelp91-dev.github.io/cs499-eportfolio/</p>
+  </header>
+  <main>
+    <p class="nav"><a href="index.html">Portfolio home</a> · <a href="enhancement-one.html">Enhancement One</a> · <a href="enhancement-two.html">Enhancement Two</a></p>
+    <p class="back"><a href="index.html">&larr; Portfolio home</a></p>
+    <h1>Enhancement Two: Algorithms and Data Structures</h1>
+    <p class="lead">The Contact Service from my CS-320 class, written in Java. A contact is stored by id. The enhancement adds a tree so contacts can be listed in last-name order.</p>
+    <div class="cards">
+      <article>
+        <h2>What changed</h2>
+        <p>The HashMap still finds a contact by id. I added a tree keyed by last name so a sorted listing, a last-name search, and a prefix search do not scan the whole map. My professor asked whether I would use a library for the tree or write it myself, and he asked for timings on a large set of test data. I used Java's TreeMap and timed both ways.</p>
+      </article>
+      <article>
+        <h2>See the code before and after</h2>
+        <ul class="links">
+          <li>Original files: <a href="enhancement-two/original/Contact.java">Contact.java</a>, <a href="enhancement-two/original/ContactService.java">ContactService.java</a>, <a href="enhancement-two/original/ContactTest.java">ContactTest.java</a>, <a href="enhancement-two/original/ContactServiceTest.java">ContactServiceTest.java</a></li>
+          <li>Enhanced files: <a href="enhancement-two/enhanced/Contact.java">Contact.java</a>, <a href="enhancement-two/enhanced/ContactService.java">ContactService.java</a>, <a href="enhancement-two/enhanced/ContactTest.java">ContactTest.java</a>, <a href="enhancement-two/enhanced/ContactServiceTest.java">ContactServiceTest.java</a>, <a href="enhancement-two/enhanced/ContactServiceBenchmark.java">ContactServiceBenchmark.java</a></li>
+          <li><a href="enhancement-two/screenshots/benchmark.png">Benchmark screenshot</a> · <a href="enhancement-two/screenshots/tests-passing.png">JUnit screenshot</a> (33 tests passed)</li>
+          <li><a href="enhancement-two/Enhancement2-Narrative.pdf">Narrative (PDF)</a> · <a href="enhancement-two/Enhancement2-Narrative.docx">Narrative (Word)</a></li>
+        </ul>
+      </article>
+    </div>
+    <figure>
+      <img src="enhancement-two/screenshots/benchmark.png" alt="Benchmark timings for the HashMap alone and for the HashMap plus the last-name tree.">
+      <figcaption>The benchmark run. At one million contacts, a sorted listing is faster when the tree is walked, and add and delete cost more because both structures are updated.</figcaption>
+    </figure>
+    <figure>
+      <img src="enhancement-two/screenshots/tests-passing.png" alt="JUnit run showing 33 tests passing on the enhanced Contact Service.">
+      <figcaption>The JUnit run on the enhanced code. 33 tests passed. The original 24 tests still pass.</figcaption>
+    </figure>
+    <section>
+      <h1>Narrative</h1>
+      <p>The artifact is the Contact Service from my CS-320 class. A contact has an id, a first name, a last name, a phone number, and an address. The service keeps the contacts in memory. Add, delete, and update are by id.</p>
+      <p>I included it because it was a good fit for algorithms and data structures. The service could already find a contact by id, but it had no way to list contacts in last-name order. The id lookup stays in a HashMap. I added a tree keyed by last name. I used Java&#x27;s TreeMap, so a sorted listing, a last-name search, and a prefix search do not scan the whole map. Add and delete update both structures. That is the skill this work shows: choosing the right structure for each job, and accepting a higher cost on writes so ordered reads stay fast. At one million contacts, a sorted listing takes 650.06 ms when the map is copied and sorted, and 240.45 ms when the tree is walked. I ran 33 tests on the enhanced code, and all of them passed. The original 24 tests still pass.</p>
+      <p>The hard part, and what I learned, was keeping the two structures in agreement. A delete or a last-name change has to update the tree, or the list is wrong. A repeated last name has to hold every id that shares it. Every new value is checked before anything is written, so a bad field cannot leave the tree out of step. My professor asked whether I would use a library for the tree or write it myself, and he asked for timings on a large set of test data. I used Java&#x27;s TreeMap and timed both ways. I planned course outcomes 3 and 4 for this artifact, and I met them. Outcome 3 is to design and evaluate computing solutions while managing the trade-offs in the design. Outcome 4 is to use well-founded techniques, skills, and tools in computing practices. I met outcome 3 by keeping the HashMap for id lookup and adding the tree for last-name order, then timing both so the cost of updating two structures is clear. I met outcome 4 by using Java&#x27;s TreeMap, covering the new searches with JUnit, and running the benchmark on the same contacts. I did not plan the other outcomes for this artifact, and that plan has not changed.</p>
+    </section>
+    <footer>
+      <p>Michael Puckett · https://michaelp91-dev.github.io/cs499-eportfolio/</p>
+    </footer>
+  </main>
+</body>
+</html>
