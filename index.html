@@ -68,10 +68,14 @@
     <p class="url">https://michaelp91-dev.github.io/cs499-eportfolio/</p>
   </header>
   <main>
-    <p class="nav"><a href="index.html">Portfolio home</a> · <a href="enhancement-one.html">Enhancement One</a> · <a href="enhancement-two.html">Enhancement Two</a></p>
+    <p class="nav"><a href="index.html">Portfolio home</a> · <a href="code-review.html">Code Review</a> · <a href="enhancement-one.html">Enhancement One</a> · <a href="enhancement-two.html">Enhancement Two</a> · <a href="enhancement-three.html">Enhancement Three</a> · <a href="professional-self-assessment.html">Professional Self-Assessment</a></p>
     <h1>Portfolio home</h1>
-    <p class="lead">This is the home page for my Computer Science capstone. The three artifacts below are a reverse-engineered client program, a contact list, and a warehouse inventory app. Enhancement One and Enhancement Two are published. The inventory work is still ahead.</p>
+    <p class="lead">This is the home page for my Computer Science capstone. The three artifacts below are a reverse-engineered client program, a contact list, and a warehouse inventory app. All three enhancements are published, along with my code review video and my professional self-assessment.</p>
     <div class="cards">
+      <article>
+        <h2>Code review</h2>
+        <p>A video walkthrough of the three programs: what each one does, what I found, and what I planned to change. <a href="code-review.html">Watch the Code Review</a>.</p>
+      </article>
       <article>
         <h2>Software engineering and design</h2>
         <p>SNHU Investments client program, from my CS-410 class. The five fixed client variables are now one list of clients. Staff can add, remove, and search clients. The sign-in keeps only a salted hash of the password and locks after three failed tries. <a href="enhancement-one.html">See Enhancement One</a>.</p>
@@ -82,7 +86,11 @@
       </article>
       <article>
         <h2>Databases</h2>
-        <p>InventoryApp, from CS-360. Warehouse stock is stored on the phone. The planned enhancement moves that stock to a shared MySQL database, with a transaction around each quantity change.</p>
+        <p>InventoryApp, from CS-360. Warehouse stock now lives in MySQL behind a Java server, with a transaction around each quantity change. Every call uses a bearer token, so each account only reaches its own items. The server has 24 passing tests. <a href="enhancement-three.html">See Enhancement Three</a>.</p>
+      </article>
+      <article>
+        <h2>Professional self-assessment</h2>
+        <p>Where I started, where I work now, and how the three programs fit together. <a href="professional-self-assessment.html">Read the Professional Self-Assessment</a>.</p>
       </article>
     </div>
     <footer>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Professional Self-Assessment — Michael Puckett</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2430;
+      --muted: #4a5564;
+      --line: #d5dbe3;
+      --bar: #0f2744;
+      --paper: #f6f7f9;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    header {
+      background: var(--bar);
+      color: #fff;
+      padding: 28px 8vw 24px;
+    }
+    header p { margin: 0; }
+    .name { font-size: 2rem; letter-spacing: 0.01em; }
+    .course { margin-top: 6px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.95rem; }
+    .url {
+      margin-top: 18px;
+      display: inline-block;
+      padding: 8px 12px;
+      background: #fff;
+      color: var(--bar);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    main { max-width: 880px; margin: 0 auto; padding: 28px 8vw 48px; }
+    h1 { font-size: 1.35rem; margin: 0 0 10px; }
+    .lead { font-size: 1.05rem; line-height: 1.5; margin: 0 0 22px; }
+    .cards { display: grid; gap: 14px; }
+    article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+    }
+    h2 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 1rem; margin: 0 0 6px; }
+    article p { margin: 0; line-height: 1.45; }
+    a { color: #0b3a75; }
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 28px;
+      padding-top: 14px;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+      .links { margin: 0; padding-left: 20px; line-height: 1.7; }
+    h1 + .lead { margin-bottom: 18px; }
+    section { margin-top: 26px; }
+    section p { line-height: 1.6; margin: 0 0 12px; }
+    .back, .nav { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.95rem; }
+    .nav { margin: 0 0 16px; }
+    figure { margin: 18px 0; }
+    figure img { max-width: 100%; height: auto; border: 1px solid var(--line); }
+    figcaption { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
+  </style>
+
+</head>
+<body>
+  <header>
+    <p class="name">Michael Puckett</p>
+    <p class="course">Computer Science ePortfolio · CS-499 Computer Science Capstone</p>
+    <p class="url">https://michaelp91-dev.github.io/cs499-eportfolio/</p>
+  </header>
+  <main>
+    <p class="nav"><a href="index.html">Portfolio home</a> · <a href="code-review.html">Code Review</a> · <a href="enhancement-one.html">Enhancement One</a> · <a href="enhancement-two.html">Enhancement Two</a> · <a href="enhancement-three.html">Enhancement Three</a> · <a href="professional-self-assessment.html">Professional Self-Assessment</a></p>
+    <p class="back"><a href="index.html">&larr; Portfolio home</a></p>
+    <h1>Professional Self-Assessment</h1>
+    <p class="lead">Where I started, where I work now, and how the three capstone programs fit together.</p>
+    <section>
+      <p>I started the Computer Science degree in 2023 without a specific career plan. I had tried school before, at Oklahoma State in 2010, for mechanical and aerospace engineering, and I failed out twice. I am a father, I was working manual labor at the time, and I mainly wanted to finish a degree. By the time I came back I had been teaching myself HTML, CSS, JavaScript, Python, C, and C++. Today I work at a company that designs and builds electronics for government contracts, and watching SpaceX and how artificial intelligence is developing now has kept me interested in technology.</p>
+      <p>I work as a manufacturing technician on electronics built for defense, military, and space. I enjoy the work, and I can see myself staying there as a software engineer, writing code for the systems we build. Pay matters to me as a single dad, and so do the type of work and my family. My research has been job postings and conversations with people at my company. Both point toward artificial intelligence, so I am considering a master&#x27;s in artificial intelligence engineering. I plan to graduate, give it about six months, and see which opportunities open up.</p>
+      <p>A few habits are what I would put in front of a hiring manager. Be patient. A good program takes time, and sometimes it takes a reset. Have a system. Do not figure it out only when I arrive. Ask the person who knows that subject. I am not the smartest person in the room.</p>
+      <p>The programs in this capstone were built on my own. A real production program, like Windows, still takes many people and a planned process. Choosing between Waterfall and Agile changes how easily a team can make a change late in the work. Because I am currently the only person who uses what I build, most of my experience explaining a program has been in writing to my instructor, through my code review, and in documentation written so another developer can follow the plan.</p>
+      <p>Outside this portfolio, CS-300 is where I learned to pick a data structure and say what it costs. CS-405 is where I have been checking arithmetic so a result cannot silently overflow. The security habit I want is to look for the case that breaks, and to keep a secret out of the source.</p>
+      <p>The portfolio has three programs, and they answer three different questions. The client program, from CS-410, is a program a person uses. The enhanced version keeps a salted hash, locks sign-in after failed tries, and can add, remove, and search. The contact service, from CS-320, is a choice of structure. A map finds a contact by id, and a tree lists them by last name. InventoryApp, from CS-360, is the database. The stock sits in MySQL, the phone calls a Java server with bearer-token authentication and per-user access control, and a quantity change rolls back if the row is missing or the count would go below zero. The code review walks through the original code and the plans for each enhancement, and all three completed enhancements are now part of this portfolio.</p>
+    </section>
+    <footer>
+      <p>Michael Puckett · https://michaelp91-dev.github.io/cs499-eportfolio/</p>
+    </footer>
+  </main>
+</body>
+</html>

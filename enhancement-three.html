@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enhancement Three: Databases — Michael Puckett</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2430;
+      --muted: #4a5564;
+      --line: #d5dbe3;
+      --bar: #0f2744;
+      --paper: #f6f7f9;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    header {
+      background: var(--bar);
+      color: #fff;
+      padding: 28px 8vw 24px;
+    }
+    header p { margin: 0; }
+    .name { font-size: 2rem; letter-spacing: 0.01em; }
+    .course { margin-top: 6px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.95rem; }
+    .url {
+      margin-top: 18px;
+      display: inline-block;
+      padding: 8px 12px;
+      background: #fff;
+      color: var(--bar);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    main { max-width: 880px; margin: 0 auto; padding: 28px 8vw 48px; }
+    h1 { font-size: 1.35rem; margin: 0 0 10px; }
+    .lead { font-size: 1.05rem; line-height: 1.5; margin: 0 0 22px; }
+    .cards { display: grid; gap: 14px; }
+    article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+    }
+    h2 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 1rem; margin: 0 0 6px; }
+    article p { margin: 0; line-height: 1.45; }
+    a { color: #0b3a75; }
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 28px;
+      padding-top: 14px;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+      .links { margin: 0; padding-left: 20px; line-height: 1.7; }
+    h1 + .lead { margin-bottom: 18px; }
+    section { margin-top: 26px; }
+    section p { line-height: 1.6; margin: 0 0 12px; }
+    .back, .nav { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.95rem; }
+    .nav { margin: 0 0 16px; }
+    figure { margin: 18px 0; }
+    figure img { max-width: 100%; height: auto; border: 1px solid var(--line); }
+    figcaption { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
+  </style>
+
+</head>
+<body>
+  <header>
+    <p class="name">Michael Puckett</p>
+    <p class="course">Computer Science ePortfolio · CS-499 Computer Science Capstone</p>
+    <p class="url">https://michaelp91-dev.github.io/cs499-eportfolio/</p>
+  </header>
+  <main>
+    <p class="nav"><a href="index.html">Portfolio home</a> · <a href="code-review.html">Code Review</a> · <a href="enhancement-one.html">Enhancement One</a> · <a href="enhancement-two.html">Enhancement Two</a> · <a href="enhancement-three.html">Enhancement Three</a> · <a href="professional-self-assessment.html">Professional Self-Assessment</a></p>
+    <p class="back"><a href="index.html">&larr; Portfolio home</a></p>
+    <h1>Enhancement Three: Databases</h1>
+    <p class="lead">InventoryApp from my CS-360 class, an Android app for a warehouse clerk. The stock moved from a file on the phone to MySQL behind a Java server, and every call is tied to the signed-in account.</p>
+    <div class="cards">
+      <article>
+        <h2>What changed</h2>
+        <p>Users and inventory now live in MySQL. The phone calls a Java server, and the server holds the database password. Each quantity change is one transaction that rolls back if the row is missing or the count would go below zero. After my professor pointed out that a signed-in user could reach another user&#x27;s data, I added bearer-token sign-in and a check on every call, so each account can only see and change its own items. The server tests went from 4 to 24, and all 24 pass.</p>
+      </article>
+      <article>
+        <h2>See the code before and after</h2>
+        <ul class="links">
+          <li>Original files (the phone kept its own SQLite file): <a href="enhancement-three/original/AppConstants.java">AppConstants.java</a>, <a href="enhancement-three/original/InventoryActivity.java">InventoryActivity.java</a>, <a href="enhancement-three/original/InventoryAdapter.java">InventoryAdapter.java</a>, <a href="enhancement-three/original/InventoryDatabaseHelper.java">InventoryDatabaseHelper.java</a>, <a href="enhancement-three/original/InventoryItem.java">InventoryItem.java</a>, <a href="enhancement-three/original/MainActivity.java">MainActivity.java</a>, <a href="enhancement-three/original/PermissionActivity.java">PermissionActivity.java</a>, <a href="enhancement-three/original/SmsNotificationHelper.java">SmsNotificationHelper.java</a>, <a href="enhancement-three/original/WindowInsetHelper.java">WindowInsetHelper.java</a></li>
+          <li>Enhanced app files: <a href="enhancement-three/enhanced/AppConstants.java">AppConstants.java</a>, <a href="enhancement-three/enhanced/InventoryActivity.java">InventoryActivity.java</a>, <a href="enhancement-three/enhanced/InventoryAdapter.java">InventoryAdapter.java</a>, <a href="enhancement-three/enhanced/InventoryDatabaseHelper.java">InventoryDatabaseHelper.java</a>, <a href="enhancement-three/enhanced/InventoryItem.java">InventoryItem.java</a>, <a href="enhancement-three/enhanced/MainActivity.java">MainActivity.java</a>, <a href="enhancement-three/enhanced/PermissionActivity.java">PermissionActivity.java</a>, <a href="enhancement-three/enhanced/SmsNotificationHelper.java">SmsNotificationHelper.java</a>, <a href="enhancement-three/enhanced/WindowInsetHelper.java">WindowInsetHelper.java</a></li>
+          <li>Enhanced server files: <a href="enhancement-three/enhanced/server/InventoryAccessControlTest.java">InventoryAccessControlTest.java</a>, <a href="enhancement-three/enhanced/server/InventoryServer.java">InventoryServer.java</a>, <a href="enhancement-three/enhanced/server/InventoryStore.java">InventoryStore.java</a>, <a href="enhancement-three/enhanced/server/InventoryStoreTest.java">InventoryStoreTest.java</a>, <a href="enhancement-three/enhanced/server/SessionTokens.java">SessionTokens.java</a>, <a href="enhancement-three/enhanced/server/SessionTokensTest.java">SessionTokensTest.java</a></li>
+          <li><a href="enhancement-three/test-run.txt">Test run</a> (24 server tests passing against MySQL)</li>
+        </ul>
+      </article>
+    </div>
+    <figure>
+      <img src="enhancement-three/screenshots/tests-passing-milestone.png" alt="JUnit run on the server from the milestone, showing 4 tests passing.">
+      <figcaption>This is the JUnit run on the server from the milestone. 4 tests passed.</figcaption>
+    </figure>
+    <figure>
+      <img src="enhancement-three/screenshots/mysql-database.png" alt="The MySQL database with a users table and an inventory table.">
+      <figcaption>This is the MySQL database. It has a users table and an inventory table.</figcaption>
+    </figure>
+    <figure>
+      <img src="enhancement-three/screenshots/quantity-change.png" alt="A quantity change through the server, and a rejected drop below zero.">
+      <figcaption>This is a quantity change through the server. Shipping Boxes went from 20 to 15, and a drop below zero on Gloves was rejected.</figcaption>
+    </figure>
+    <figure>
+      <img src="enhancement-three/screenshots/grid.png" alt="The inventory grid on the emulator with three items loaded from the server.">
+      <figcaption>This is the grid on the emulator. It loaded three items from the server.</figcaption>
+    </figure>
+    <figure>
+      <img src="enhancement-three/screenshots/minus-at-zero.png" alt="The minus button at zero, rejected by the server.">
+      <figcaption>This is the minus button at zero. The server rejected the change, and Gloves stayed at 0.</figcaption>
+    </figure>
+    <figure>
+      <img src="enhancement-three/screenshots/after-restart.png" alt="The inventory grid after the server restart and the app data wipe.">
+      <figcaption>This is the grid after the server restart and the app data wipe. The items came back from MySQL.</figcaption>
+    </figure>
+    <section>
+      <h1>Narrative</h1>
+      <p>The artifact is InventoryApp from CS-360. A clerk signs in, sees a grid of item names and quantities, and changes those quantities. Users and inventory are separate tables. Each account sees its own items. An optional text can go out when a quantity hits zero. The phone kept a SQLite file on the device. The working project, including the database helper, is ProjectThree. The original files are in the original folder. The enhanced files are in the enhanced folder. InventoryStore.java and InventoryServer.java are the server. The phone calls that server. InventoryStore is the data access object (DAO). It holds all the SQL, so the server and the screens never touch the database directly.</p>
+      <p>I picked it because CS-360 is on the course list, and the program stores data. The grid and the sign-in were already there. The count lived on one phone. I moved users and inventory to MySQL. The phone calls the server. On the emulator that address is 10.0.2.2, which is this computer. The server listens on this machine only. The database password stays in the environment on the server. The app never receives it. Each quantity change is one transaction. The server reads the row for that user and that item. It rolls the change back if the row is missing or the quantity would go below zero. It also rolls the change back if the row belongs to another account. A query returns the name and the quantity for items at zero for that account. The grid stays plain. The text message stays optional. The SQL stays in InventoryStore. The button handlers send the change.</p>
+      <p>Module One planned three outcomes for this artifact. Course outcome 4 is the tools. The phone calls MySQL, and the quantity change is a transaction. Course outcome 5 is the security mindset. The database password stays on the server. A change is limited to the signed-in account. A quantity that would go negative is rolled back. Course outcome 2 is communication. The screen is for a warehouse clerk. The grid and the low-stock result stay plain. That plan still stands. Collaboration stays with the code review. Design stays with the client program and the contact service.</p>
+      <p>The hard part was keeping the database password off the phone. If the phone opened MySQL itself, that password would have to sit in the app. The server holds it. The screens call the server on a background thread, then update the grid. The minus button still asks the server when the quantity is already zero, and the server rejects that change. The app allows plain HTTP only to the emulator address. I ran four tests on the server. All four passed. A drop below zero rolls back. A missing row rolls back. Another account&#x27;s item stays as it was. The low-stock query returns the name and a quantity of zero for that account, and it leaves the other account out. The phone&#x27;s quantity call uses that same transaction.</p>
+      <p>I ran the app on an Android 15 emulator against the server and MySQL. I made an account and signed in. A wrong password was turned away. The grid loaded from the server. I added items, used the plus and minus buttons, typed a new quantity, and deleted a row. Each change showed up in MySQL. The minus button at zero was rejected, and the count stayed at zero. A quantity of zero showed the low-stock message. The items were still there after I restarted the app and the server and cleared the app data. A second account saw none of the first account&#x27;s items. With the server off, the app said it could not reach the server and did not crash. I did not test sending a text. Account passwords in the users table are still plaintext. Hashing them was outside the plan.</p>
+      <p>After the milestone, my professor pointed out that a signed-in user could reach other people&#x27;s data. He was right. The server trusted a userId sent by the phone, so anyone with one account could ask for another account&#x27;s items. I fixed that on the server. Login now returns a random 64-character token. The server keeps it in memory for eight hours. The phone sends it as Authorization: Bearer on every call. The server finds the account from the token and ignores any user the phone names. A missing or bad token gets a 401. A request that names another user&#x27;s id gets a 403. A change or delete on another user&#x27;s item gets a 404. A new POST /logout call revokes the token. The SQL in InventoryStore already limited every query to one account, so the hole was only in how the server picked the account.</p>
+      <p>The app now keeps the token after sign-in and sends it on every call. It no longer sends a user id. Logging out revokes the token on the server. If the server rejects the token, the app goes back to the sign-in screen. I grew the tests from 4 to 24, and all 24 pass against MySQL. 15 are HTTP tests with two accounts. They show that one account&#x27;s token cannot list, check low stock for, add to, change, or delete the other account&#x27;s items. 4 tests cover the token: lookup, a guessed token, logout, and expiry. 5 tests cover the store. This strengthens course outcome 5, the security mindset. The Android Gradle build of the updated app succeeded. I did not run the emulator again after this change.</p>
+    </section>
+    <footer>
+      <p>Michael Puckett · https://michaelp91-dev.github.io/cs499-eportfolio/</p>
+    </footer>
+  </main>
+</body>
+</html>
